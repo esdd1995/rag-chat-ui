@@ -8,9 +8,10 @@ import TypingIndicator from './TypingIndicator.vue'
 const props = defineProps({ model: { type: String, default: '' } })
 
 const SUGGESTIONS = [
-  'What do I do when I am sick?',
-  'Summarise the main points of the report',
-  'Which products cost more than 1000?',
+  'How many vacation days do I get?',
+  "Do I need a doctor's note when I'm sick?",
+  'Can I work from another country?',
+  'What is the hotel limit in London?',
 ]
 
 const messages = ref([])          // { id, role: 'user' | 'assistant' | 'error', ... }
