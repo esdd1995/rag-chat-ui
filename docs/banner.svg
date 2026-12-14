@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="rag-chat-ui: a question, a pause, an answer with a citation">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="rag-chat-ui: a question, a short wait, an answer with a citation">
   <style>
     .bg { fill: #f4f1ea; }
     .title { font: 600 34px 'Iowan Old Style', Georgia, serif; fill: #1d2321; }
@@ -27,12 +27,12 @@
   <circle cx="900" cy="0" r="200" fill="#dcefe8" opacity="0.7"/>
 
   <text class="title" x="40" y="70">rag-chat-ui</text>
-  <text class="sub" x="40" y="96">answers you can check, one hover away.</text>
+  <text class="sub" x="40" y="96">grounded answers, one hover from the source.</text>
 
   <!-- user question -->
   <g class="q">
-    <rect class="user" x="560" y="40" width="300" height="42" rx="18"/>
-    <text class="msg" x="582" y="66" fill="#f6f1e4">What do I do when I am sick?</text>
+    <rect class="user" x="530" y="40" width="330" height="42" rx="18"/>
+    <text class="msg" x="552" y="66" fill="#f6f1e4">Do I need a doctor's note when sick?</text>
   </g>
 
   <!-- typing dots -->
@@ -48,9 +48,9 @@
     <rect class="bot" x="380" y="110" width="296" height="44" rx="18"/>
     <clipPath id="ac"><rect class="reveal" x="400" y="118" height="30" width="0"/></clipPath>
     <g clip-path="url(#ac)">
-      <text class="msg" x="402" y="137" fill="#1d2321">Tell your manager before 9 am</text>
-      <rect class="cite" x="634" y="123" width="18" height="18" rx="5"/>
-      <text class="citeT" x="643" y="136" text-anchor="middle">1</text>
+      <text class="msg" x="402" y="137" fill="#1d2321">Yes, after 3 consecutive days</text>
+      <rect class="cite" x="618" y="123" width="18" height="18" rx="5"/>
+      <text class="citeT" x="627" y="136" text-anchor="middle">1</text>
     </g>
   </g>
 
@@ -58,7 +58,7 @@
   <g class="tip">
     <rect class="pop" x="470" y="166" width="380" height="64" rx="12"/>
     <rect x="486" y="182" width="3" height="34" fill="#c98a1b"/>
-    <text class="msg" x="500" y="193" fill="#1d2321" font-weight="600" font-size="13">handbook.docx · Leave › Sick leave</text>
-    <text class="msg" x="500" y="213" fill="#5b625e" font-size="13">“...tell your manager before 9 am on the first day.”</text>
+    <text class="msg" x="500" y="193" fill="#1d2321" font-weight="600" font-size="13">Sick Leave Policy · Doctor's note</text>
+    <text class="msg" x="500" y="213" fill="#5b625e" font-size="13">“...required when you are sick for more than 3 days.”</text>
   </g>
 </svg>

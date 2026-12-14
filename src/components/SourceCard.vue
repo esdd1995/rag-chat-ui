@@ -1,14 +1,12 @@
 <script setup>
 import { ref } from 'vue'
-import { matchScore } from '../lib/citations.js'
+import { displayName, fileType, matchScore } from '../lib/citations.js'
 
 defineProps({
   source: { type: Object, required: true },
   active: Boolean,
 })
 const expanded = ref(false)
-
-const icon = (name) => (name.split('.').pop() || '').toLowerCase()
 </script>
 
 <template>
@@ -16,8 +14,8 @@ const icon = (name) => (name.split('.').pop() || '').toLowerCase()
     <button class="head" :aria-expanded="expanded" @click="expanded = !expanded">
       <span class="n">{{ source.number }}</span>
       <span class="name">
-        <span class="file" :data-type="icon(source.source)">{{ source.source }}</span>
-        <small>{{ source.section || 'whole file' }}</small>
+        <span class="file" :data-type="fileType(source.source)" :title="source.source">{{ displayName(source.source) }}</span>
+        <small>{{ source.section || 'Entire document' }}</small>
       </span>
     </button>
     <div class="meter" :title="`cosine distance ${source.distance}`">

@@ -2,7 +2,7 @@
 // A [n] marker inside the answer. Hover or focus shows the passage in a
 // popover that is teleported to <body>, so the scrolling chat can't clip it.
 import { nextTick, ref } from 'vue'
-import { location } from '../lib/citations.js'
+import { displayName, fileType, location } from '../lib/citations.js'
 
 const props = defineProps({
   number: { type: Number, required: true },
@@ -69,8 +69,8 @@ function place() {
         <header>
           <span class="n">{{ number }}</span>
           <div>
-            <strong>{{ source.source }}</strong>
-            <small v-if="source.section">{{ source.section }}</small>
+            <strong :title="source.source">{{ displayName(source.source) }}</strong>
+            <small>{{ fileType(source.source).toUpperCase() }}<template v-if="source.section"> · {{ source.section }}</template></small>
           </div>
           <span class="score" title="cosine distance: lower is closer">d {{ source.distance.toFixed(2) }}</span>
         </header>

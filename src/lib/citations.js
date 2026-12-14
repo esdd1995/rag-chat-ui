@@ -22,6 +22,12 @@ export function splitCitations(answer, sources = []) {
   return parts
 }
 
+// "Tallowmere_Sick_Leave_Policy.docx" -> "Tallowmere Sick Leave Policy"
+export const displayName = (file) => file.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim()
+
+// File type badge, e.g. "docx"
+export const fileType = (file) => (file.includes('.') ? file.split('.').pop().toLowerCase() : '')
+
 // "handbook.docx > Leave > Sick leave"
 export const location = (s) => (s.section ? `${s.source} > ${s.section}` : s.source)
 

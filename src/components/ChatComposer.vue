@@ -11,7 +11,7 @@ const showTuning = ref(false)
 
 const strictness = computed(() => {
   const d = maxDistance.value
-  return d <= 0.45 ? 'strict' : d <= 0.7 ? 'balanced' : 'loose'
+  return d <= 0.45 ? 'Strict' : d <= 0.7 ? 'Balanced' : 'Broad'
 })
 
 function grow() {
@@ -45,7 +45,7 @@ function onKey(e) {
         ref="box"
         v-model="text"
         rows="1"
-        placeholder="Ask about your documents…"
+        placeholder="Ask a question about your documents"
         aria-label="Your question"
         @input="grow"
         @keydown="onKey"
@@ -57,16 +57,16 @@ function onKey(e) {
 
     <div class="meta">
       <button type="button" class="tune" :aria-expanded="showTuning" @click="showTuning = !showTuning">
-        Retrieval: <strong>{{ strictness }}</strong>
+        Relevance threshold: <strong>{{ strictness }}</strong>
       </button>
-      <span class="hint">Enter to send · Shift+Enter for a new line</span>
+      <span class="hint">Press Enter to send, Shift+Enter for a new line</span>
     </div>
 
     <Transition name="drop">
       <div v-if="showTuning" class="tuning">
-        <label for="dist">Max cosine distance <code>{{ maxDistance.toFixed(2) }}</code></label>
+        <label for="dist">Maximum cosine distance <code>{{ maxDistance.toFixed(2) }}</code></label>
         <input id="dist" v-model.number="maxDistance" type="range" min="0.2" max="1" step="0.05" />
-        <p>Lower is stricter: fewer passages, more “I don't know”. Higher lets in more, and more noise.</p>
+        <p>A lower value returns fewer, more relevant passages. A higher value includes more context but also more noise.</p>
       </div>
     </Transition>
   </form>

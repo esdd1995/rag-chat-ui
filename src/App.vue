@@ -30,12 +30,12 @@ onMounted(async () => {
           <circle cx="23" cy="21" r="3.2" />
         </svg>
         <div>
-          <h1>Ask my documents</h1>
+          <h1>Knowledge Assistant</h1>
           <p class="status">
             <span class="dot" :class="{ off: offline }" />
-            <template v-if="offline">API offline</template>
-            <template v-else-if="chunks !== null">{{ chunks.toLocaleString() }} chunks indexed, all local</template>
-            <template v-else>connecting…</template>
+            <template v-if="offline">API unavailable</template>
+            <template v-else-if="chunks !== null">{{ chunks.toLocaleString() }} passages indexed · running locally</template>
+            <template v-else>Connecting…</template>
           </p>
         </div>
       </div>

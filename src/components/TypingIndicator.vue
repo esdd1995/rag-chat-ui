@@ -1,7 +1,7 @@
 <template>
-  <div class="typing" role="status" aria-label="Searching your documents">
+  <div class="typing" role="status" aria-label="Searching documents">
     <span /><span /><span />
-    <em>reading your documents</em>
+    <em>Searching documents</em>
   </div>
 </template>
 

@@ -47,11 +47,11 @@ async function send(question) {
     <div ref="scroller" class="scroller">
       <Transition name="fade">
         <div v-if="!messages.length" class="empty">
-          <p class="kicker">Retrieval-augmented, fully offline</p>
-          <h2>Ask anything your files can answer.</h2>
+          <p class="kicker">Retrieval-augmented generation · runs locally</p>
+          <h2>Get answers from your company documents.</h2>
           <p class="lede">
-            Every answer is built only from your own documents, with numbered citations.
-            Hover a <span class="fake-cite">1</span> to read the exact passage it came from.
+            Answers are generated only from the indexed documents and include numbered citations.
+            Hover over a citation such as <span class="fake-cite">1</span> to view the source passage.
           </p>
           <div class="chips">
             <button v-for="s in SUGGESTIONS" :key="s" @click="send(s)">{{ s }}</button>
@@ -86,7 +86,7 @@ async function send(question) {
   mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 14px), transparent);
 }
 
-.empty { padding: 9vh 4px 0; max-width: 560px; }
+.empty { padding: 9vh 4px 0; max-width: 640px; }
 .kicker {
   margin: 0 0 10px;
   font-family: var(--mono);

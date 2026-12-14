@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { matchScore, splitCitations } from './citations.js'
+import { displayName, fileType, matchScore, splitCitations } from './citations.js'
 
 const sources = [{ number: 1, source: 'a.pdf' }, { number: 2, source: 'b.docx' }]
 
@@ -21,6 +21,13 @@ describe('splitCitations', () => {
 
   it('handles empty answers', () => {
     expect(splitCitations(null, sources)).toEqual([])
+  })
+})
+
+describe('file names', () => {
+  it('turns file names into readable titles', () => {
+    expect(displayName('Tallowmere_Sick_Leave_Policy.docx')).toBe('Tallowmere Sick Leave Policy')
+    expect(fileType('report.PDF')).toBe('pdf')
   })
 })
 

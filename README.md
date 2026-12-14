@@ -4,9 +4,12 @@
 
 # rag-chat-ui
 
-The chat front end for **[local-rag-engine](../local-rag-engine)**: ask questions about
-your own documents and get answers you can actually check. Every `[1]` in an answer is
-a citation you can hover to read the exact passage the model was given.
+**Knowledge Assistant**, the chat front end for **[local-rag-engine](../local-rag-engine)**.
+Ask questions about your own documents and get answers you can actually check. Every
+`[1]` in an answer is a citation you can hover to read the exact passage the model was given.
+
+The screenshots and GIF use the engine's demo data: an HR handbook for Tallowmere
+Systems, a company I made up so the repo could ship with realistic documents.
 
 <p align="center">
   <img src="docs/demo.gif" alt="Asking a question, the typing indicator, then an answer whose citation opens the source passage" width="720">
@@ -31,8 +34,10 @@ here is plain CSS I wrote and can explain.
 - **Source cards** under every answer, with a relevance bar and a click-to-expand excerpt.
 - **An honest "nothing found".** If no passage passes the distance cutoff, the model
   isn't asked, and the UI says so and shows what came closest.
-- **A retrieval dial.** Click "Retrieval: balanced" to tune the cutoff live and watch
-  sources move into "filtered out".
+- **A relevance threshold you can feel.** Click "Relevance threshold: Balanced" to tune
+  the cutoff live and watch passages drop below it. Asking *"Is Good Friday a holiday in
+  the Netherlands?"* is a nice one to try: it misses at the default and lands once you
+  loosen it a notch.
 - **Dark mode** that follows your system and remembers your choice, with no white flash
   on load.
 
@@ -87,7 +92,7 @@ src/
   composables/useTheme.js     light/dark, saved in localStorage
   components/
     ChatWindow.vue            message list, empty state, scroll behaviour
-    ChatComposer.vue          auto-growing input, Enter to send, retrieval dial
+    ChatComposer.vue          auto-growing input, Enter to send, threshold slider
     AnswerMessage.vue         answer bubble, source cards, filtered-out list
     CitationMark.vue          the [n] badge and its popover
     SourceCard.vue            one source: file, section, relevance, excerpt
@@ -108,8 +113,10 @@ three-line script in `index.html` before Vue loads, which is what kills the flas
   like a chat.
 - The "relevance" bar is just `1 - cosine distance`. It's useful for comparing sources
   within one answer, not as an absolute score.
-- The demo GIF was recorded against a stubbed model so it's reproducible; real answers
-  depend on which Ollama model you run.
+- The demo GIF was recorded against a stubbed model so it's reproducible. The retrieval,
+  sources and citations in it are real; the wording of real answers depends on which
+  Ollama model you run.
+- Long file names are shortened on the source cards. Hover a card to see the full name.
 
 ---
 
