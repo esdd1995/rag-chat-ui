@@ -4,7 +4,7 @@
 
 # rag-chat-ui
 
-**Knowledge Assistant**, the chat front end for **[local-rag-engine](../local-rag-engine)**.
+**Knowledge Assistant**, the chat front end for **[local-rag-engine](https://github.com/esdd1995/local-rag-engine)**.
 Ask questions about your own documents and get answers you can actually check. Every
 `[1]` in an answer is a citation you can hover to read the exact passage the model was given.
 
