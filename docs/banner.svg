@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="rag-chat-ui: a question, a pause, an answer with a citation">
+  <style>
+    .bg { fill: #f4f1ea; }
+    .title { font: 600 34px 'Iowan Old Style', Georgia, serif; fill: #1d2321; }
+    .sub { font: 14px ui-monospace, 'SF Mono', Consolas, monospace; fill: #8b908b; }
+    .msg { font: 15px ui-sans-serif, system-ui, 'Segoe UI', sans-serif; }
+    .user { fill: #1f3a34; }
+    .bot { fill: #fffdf8; stroke: #e2dccf; stroke-width: 1.2; }
+    .cite { fill: #dcefe8; }
+    .citeT { font: 600 11px ui-monospace, Consolas, monospace; fill: #1f6f5c; }
+    .pop { fill: #fffdf8; stroke: #e2dccf; }
+    .q   { opacity: 0; animation: q 8s ease-out infinite; }
+    .dots { opacity: 0; animation: dots 8s infinite; }
+    .a   { opacity: 0; animation: a 8s ease-out infinite; }
+    .tip { opacity: 0; animation: tip 8s ease-out infinite; }
+    .d { fill: #1f6f5c; animation: hop 1.2s infinite ease-in-out; transform-box: fill-box; }
+    .d2 { animation-delay: .15s } .d3 { animation-delay: .3s }
+    .reveal { animation: type 8s steps(36) infinite; }
+    @keyframes q    { 0%, 4% { opacity: 0; transform: translateY(8px) } 9%, 92% { opacity: 1; transform: none } 100% { opacity: 0 } }
+    @keyframes dots { 0%, 14% { opacity: 0 } 17%, 34% { opacity: 1 } 37%, 100% { opacity: 0 } }
+    @keyframes a    { 0%, 36% { opacity: 0; transform: translateY(8px) } 41%, 92% { opacity: 1; transform: none } 100% { opacity: 0 } }
+    @keyframes type { 0%, 38% { width: 0 } 58%, 100% { width: 270px } }
+    @keyframes tip  { 0%, 64% { opacity: 0; transform: translateY(6px) } 68%, 90% { opacity: 1; transform: none } 94%, 100% { opacity: 0 } }
+    @keyframes hop  { 0%, 60%, 100% { transform: translateY(0) } 30% { transform: translateY(-4px) } }
+  </style>
+  <rect class="bg" width="900" height="250" rx="18"/>
+  <circle cx="900" cy="0" r="200" fill="#dcefe8" opacity="0.7"/>
+
+  <text class="title" x="40" y="70">rag-chat-ui</text>
+  <text class="sub" x="40" y="96">answers you can check, one hover away.</text>
+
+  <!-- user question -->
+  <g class="q">
+    <rect class="user" x="560" y="40" width="300" height="42" rx="18"/>
+    <text class="msg" x="582" y="66" fill="#f6f1e4">What do I do when I am sick?</text>
+  </g>
+
+  <!-- typing dots -->
+  <g class="dots">
+    <rect class="bot" x="380" y="110" width="84" height="40" rx="18"/>
+    <circle class="d" cx="404" cy="130" r="4"/>
+    <circle class="d d2" cx="422" cy="130" r="4"/>
+    <circle class="d d3" cx="440" cy="130" r="4"/>
+  </g>
+
+  <!-- answer, typed out -->
+  <g class="a">
+    <rect class="bot" x="380" y="110" width="296" height="44" rx="18"/>
+    <clipPath id="ac"><rect class="reveal" x="400" y="118" height="30" width="0"/></clipPath>
+    <g clip-path="url(#ac)">
+      <text class="msg" x="402" y="137" fill="#1d2321">Tell your manager before 9 am</text>
+      <rect class="cite" x="634" y="123" width="18" height="18" rx="5"/>
+      <text class="citeT" x="643" y="136" text-anchor="middle">1</text>
+    </g>
+  </g>
+
+  <!-- citation popover -->
+  <g class="tip">
+    <rect class="pop" x="470" y="166" width="380" height="64" rx="12"/>
+    <rect x="486" y="182" width="3" height="34" fill="#c98a1b"/>
+    <text class="msg" x="500" y="193" fill="#1d2321" font-weight="600" font-size="13">handbook.docx · Leave › Sick leave</text>
+    <text class="msg" x="500" y="213" fill="#5b625e" font-size="13">“...tell your manager before 9 am on the first day.”</text>
+  </g>
+</svg>

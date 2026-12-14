@@ -1,0 +1,74 @@
+/* Two palettes, one set of variable names. Paper and ink by day,
+   a warm desk lamp by night. */
+:root {
+  --bg: #f4f1ea;
+  --bg-grain: #ece7dc;
+  --surface: #fffdf8;
+  --surface-2: #f7f3ea;
+  --ink: #1d2321;
+  --ink-soft: #5b625e;
+  --ink-faint: #8b908b;
+  --line: #e2dccf;
+  --accent: #1f6f5c;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcefe8;
+  --highlight: #c98a1b;
+  --user-bubble: #1f3a34;
+  --user-ink: #f6f1e4;
+  --danger: #b3412e;
+  --shadow: 0 1px 2px rgb(40 30 10 / 0.05), 0 8px 24px -12px rgb(40 30 10 / 0.18);
+  --radius: 18px;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #121513;
+  --bg-grain: #171b19;
+  --surface: #1b201d;
+  --surface-2: #222824;
+  --ink: #e9e6dd;
+  --ink-soft: #a7ada6;
+  --ink-faint: #737a74;
+  --line: #2d3430;
+  --accent: #5cc8a8;
+  --accent-ink: #0f1a16;
+  --accent-soft: #1f3a32;
+  --highlight: #f2c46d;
+  --user-bubble: #2c4a42;
+  --user-ink: #f1ede2;
+  --danger: #ef8a73;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, var(--accent-soft), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, var(--bg-grain), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+::selection { background: var(--highlight); color: #1a1406; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
